@@ -10,14 +10,10 @@ A motor insurer has to predict how many claims each policy will produce. The usu
 
 ## Findings
 
-<!-- TODO(you): this section is the point of the project. Write it in your own
-words after reading notebooks/analysis.ipynb. Two or three specific points, for
-example: which segment the GLM misses by the most and by how much, whether the
-"young drivers in powerful cars" guess held up, and what you would do about it
-as a pricing analyst (add a term to the GLM? ask underwriting why?). The
-numbers you need are in the next section. -->
-
-_To be written._
+- Both models beat charging everyone the same rate, and boosting beats the GLM. On the test set the Poisson GLM improves the deviance by 4.9% over a single flat frequency, and gradient boosting by 8.1%. Boosting was given brand, fuel and region and the GLM was not, so this is not a like-for-like comparison.
+- A high raw claim rate does not always mean a high rating factor. Drivers aged 18 to 20 have 2.31 times the claim frequency of drivers aged 41 to 50, but their GLM relativity is only 1.07, because the bonus-malus score already accounts for most of the difference.
+- The GLM's largest misses are all brand-new vehicles. New regular-petrol vehicles had 0.468 claims per policy-year against the GLM's 0.323 (boosting predicted 0.458). New diesel vehicles had 0.183 against the GLM's 0.301. The GLM gives every new vehicle the same factor whatever its fuel, so it is too low for one group and too high for the other.
+- As a pricing analyst I would add fuel type and a vehicle age by fuel interaction to the GLM, and ask underwriting who is insuring new petrol vehicles. That segment is 2.1% of exposure and 9.6% of claims.
 
 ## Results from the first run (2026-12-20)
 
@@ -134,6 +130,6 @@ The raw file is not committed. scikit-learn's documentation has an example on th
 - [x] Poisson GLM with a relativities table
 - [x] Gradient boosting with a Poisson loss
 - [x] Deviance, segment and lift comparisons with tests
-- [ ] Write the Findings section
+- [x] Write the Findings section
 - [ ] Add severity (`freMTPL2sev`, OpenML data id 41215) for a pure-premium view
 - [ ] Add an interaction to the GLM where boosting found a gap, and re-measure
