@@ -533,8 +533,6 @@ lift_summary.round(3)
 # %% [markdown]
 # ## 12. Next steps
 #
-# `TODO(you)`: write your own conclusions in the README's Findings section.
-#
 # `TODO(you)` **Stretch 1, severity.** Load `freMTPL2sev` (OpenML data id
 # 41215), add up claim amounts per policy, and model average claim cost.
 # Pure premium = frequency × severity. Does the new-vehicle pocket also
